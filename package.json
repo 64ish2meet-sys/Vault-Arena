@@ -1,0 +1,31 @@
+{
+    "name": "game-hosting-platform",
+    "version": "1.0.0",
+    "description": "Production-style Game Hosting Web App",
+    "main": "server/server.js",
+    "scripts": {
+        "start": "node server/server.js",
+        "dev": "nodemon server/server.js",
+        "install-deps": "npm install"
+    },
+    "keywords": [
+        "gaming",
+        "platform",
+        "games"
+    ],
+    "author": "Admin",
+    "license": "MIT",
+    "dependencies": {
+        "express": "^4.17.1",
+        "cors": "^2.8.5",
+        "dotenv": "^8.2.0",
+        "multer": "^1.4.4",
+        "jsonwebtoken": "^8.5.1",
+        "bcryptjs": "^2.4.3",
+        "express-fileupload": "^1.1.6",
+        "unzipper": "^0.10.11"
+    },
+    "devDependencies": {
+        "nodemon": "^2.0.7"
+    }
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Puzzle - Sample Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .game-container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        #gameBoard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .block {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .block:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .block:active {
+            transform: scale(0.95);
+        }
+
+        .block.clicked {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            animation: pop 0.3s ease-out;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .game-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .game-info strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-container">
+        <h1>🧩 Block Puzzle</h1>
+        <div class="score">Score: <span id="score">0</span></div>
+
+        <div id="gameBoard"></div>
+
+        <div class="controls">
+            <button class="btn-primary" onclick="startGame()">New Game</button>
+            <button class="btn-secondary" onclick="resetScore()">Reset</button>
+        </div>
+
+        <div class="game-info">
+            <strong>How to Play:</strong>
+            Click on blocks to earn points. Keep playing as long as you can!
+        </div>
+    </div>
+
+    <script>
+        const gameBoard = document.getElementById('gameBoard');
+        const scoreDisplay = document.getElementById('score');
+        let score = 0;
+        let gameActive = true;
+
+        function createBlock(index) {
+            const block = document.createElement('button');
+            block.className = 'block';
+            block.textContent = Math.floor(Math.random() * 9) + 1;
+            block.onclick = (e) => {
+                e.preventDefault();
+                clickBlock(block);
+            };
+            return block;
+        }
+
+        function clickBlock(block) {
+            if (!gameActive || block.classList.contains('clicked')) return;
+
+            block.classList.add('clicked');
+            const points = parseInt(block.textContent);
+            score += points;
+            scoreDisplay.textContent = score;
+
+            setTimeout(() => {
+                block.textContent = Math.floor(Math.random() * 9) + 1;
+                block.classList.remove('clicked');
+            }, 300);
+        }
+
+        function startGame() {
+            score = 0;
+            scoreDisplay.textContent = score;
+            gameActive = true;
+
+            gameBoard.innerHTML = '';
+            for (let i = 0; i < 16; i++) {
+                gameBoard.appendChild(createBlock(i));
+            }
+        }
+
+        function resetScore() {
+            score = 0;
+            scoreDisplay.textContent = score;
+        }
+
+        // Initialize game on load
+        window.addEventListener('load', startGame);
+
+        // Prevent right-click context menu
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+    </script>
+</body>
+
+</html>
